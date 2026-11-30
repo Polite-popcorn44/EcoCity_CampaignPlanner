@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCity Campaign Creator | 7th Grade Eco Club</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4fbf7;
+            background-image: radial-gradient(#bbf7d0 0.75px, transparent 0.75px), radial-gradient(#bbf7d0 0.75px, #f4fbf7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Dynamic Theme Switcher Classes for Poster */
+        .poster-theme-emerald {
+            background: linear-gradient(135deg, #134e4a 0%, #065f46 50%, #047857 100%);
+            color: #ffffff;
+        }
+        .poster-theme-forest {
+            background: linear-gradient(135deg, #14532d 0%, #166534 50%, #15803d 100%);
+            color: #ffffff;
+        }
+        .poster-theme-ocean {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0d9488 100%);
+            color: #ffffff;
+        }
+        .poster-theme-solar {
+            background: linear-gradient(135deg, #78350f 0%, #b45309 50%, #d97706 100%);
+            color: #ffffff;
+        }
+        .poster-theme-berry {
+            background: linear-gradient(135deg, #701a75 0%, #86198f 50%, #059669 100%);
+            color: #ffffff;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22c55e;
+            border-radius: 9999px;
+        }
+
+        /* Print Media styling */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #poster-card, #poster-card * {
+                visibility: visible;
+            }
+            #poster-card {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-white/90 backdrop-blur-md border-b border-brand-100 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 bg-gradient-to-tr from-brand-600 to-emerald-400 rounded-2xl flex items-center justify-center text-white shadow-md shadow-brand-500/20 transform hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-leaf text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-heading font-extrabold text-xl text-slate-900 tracking-tight">EcoCity Builder</h1>
+                        <span class="bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-brand-200">7th Grade Edition</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">DPS Bengaluru East Middle School Eco Club</p>
+                </div>
+            </div>
+            
+            <div class="hidden sm:flex items-center gap-3 text-xs font-semibold">
+                <div class="flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3.5 py-1.5 rounded-full border border-emerald-200">
+                    <i class="fa-solid fa-paper-plane text-emerald-600"></i>
+                    <span>Target Email: <strong id="header-recipient" class="font-mono underline">christian.aahan251113@gmail.com</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Welcome Alert Banner -->
+        <div class="mb-6 bg-gradient-to-r from-brand-700 via-emerald-600 to-teal-700 rounded-3xl p-5 text-white shadow-xl relative overflow-hidden no-print">
+            <div class="absolute -right-6 -bottom-6 opacity-15 pointer-events-none">
+                <i class="fa-solid fa-earth-asia text-9xl"></i>
+            </div>
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-md mb-2">
+                        <i class="fa-solid fa-sparkles text-amber-300"></i> Active School Eco Drive
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold">Design Your Eco-Friendly City Campaign! 🌿</h2>
+                    <p class="text-emerald-100 text-sm mt-1 max-w-2xl">
+                        Fill out the details below to create a vibrant campaign poster and automatically prepare your submission message to send to the <strong>Eco Club Coordinator</strong>.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl text-center min-w-[160px]">
+                    <div class="text-2xs text-emerald-100 uppercase tracking-wider font-bold">Target Recipient</div>
+                    <div id="badge-recipient" class="font-mono text-xs font-bold text-amber-300 mt-0.5 truncate max-w-[200px]">christian.aahan251113@gmail.com</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- LEFT COLUMN: Campaign Builder Form (7 Cols) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 no-print space-y-6">
+                
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <h3 class="font-heading font-bold text-xl text-slate-800 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-sm font-black">1</span>
+                        Campaign Form & Setup
+                    </h3>
+                    <button type="button" id="reset-btn" class="text-xs font-semibold text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+                    </button>
+                </div>
+
+                <!-- Form Controls -->
+                <form id="campaign-form" class="space-y-5" onsubmit="event.preventDefault();">
+                    
+                    <!-- Recipient Email Configuration Input -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-at text-brand-600"></i> Recipient Email Address</span>
+                            <span class="text-2xs text-emerald-600 font-bold">Editable</span>
+                        </label>
+                        <input type="email" id="recipientEmail" 
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all bg-slate-50/50 focus:bg-white font-mono" 
+                            value="christian.aahan251113@gmail.com" required>
+                    </div>
+
+                    <!-- Drive & Campaign Titles Group -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                                <i class="fa-solid fa-school text-brand-600"></i> Drive Name
+                            </label>
+                            <input type="text" id="driveName" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all bg-slate-50/50 focus:bg-white" 
+                                value="DPS Bengaluru East Middle School Drive" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                                <i class="fa-solid fa-bullhorn text-brand-600"></i> Campaign Name
+                            </label>
+                            <input type="text" id="campaignName" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all bg-slate-50/50 focus:bg-white" 
+                                value="7th Grade EcoCity Campaign" required>
+                        </div>
+                    </div>
+
+                    <!-- Student Name & Class -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                                <i class="fa-solid fa-user-graduate text-brand-600"></i> Student / Organizer Name(s)
+                            </label>
+                            <input type="text" id="studentName" placeholder="e.g. Aahan, Ananya & Green Squad" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all" 
+                                value="Aahan C. & Eco Champions">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                                <i class="fa-solid fa-chalkboard-user text-brand-600"></i> Class & Section
+                            </label>
+                            <input type="text" id="classSection" placeholder="e.g. 7-A, 7-B, 7-C" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all" 
+                                value="7-B">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center justify-between">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-seedling text-brand-600"></i> Select Focus Areas</span>
+                            <span class="text-2xs text-slate-400 font-normal">Click to toggle options</span>
+                        </label>
+                        <div class="flex flex-wrap gap-2" id="eco-focus-container">
+                            <!-- Dynamic Focus Pill Badges generated in JS -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-quote-left text-brand-600"></i> Slogan / Catchphrase
+                        </label>
+                        
+                        <!-- Slogan Select Dropdown -->
+                        <select id="sloganDropdown" class="w-full px-3.5 py-2.5 mb-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium bg-slate-50/50">
+                            <option value="Small Actions Today, A Greener Bengaluru Tomorrow!">"Small Actions Today, A Greener Bengaluru Tomorrow!"</option>
+                            <option value="Reduce, Reuse, Recycle, Rethink!">"Reduce, Reuse, Recycle, Rethink!"</option>
+                            <option value="Clean Campus, Green Future!">"Clean Campus, Green Future!"</option>
+                            <option value="Pedal Power for Zero Carbon!">"Pedal Power for Zero Carbon!"</option>
+                            <option value="Save Water, Save Eco City!">"Save Water, Save Eco City!"</option>
+                            <option value="Plant a Tree, Set Oxygen Free!">"Plant a Tree, Set Oxygen Free!"</option>
+                            <option value="custom">-- Write Custom Slogan --</option>
+                        </select>
+
+                        <!-- Custom Slogan Input Field -->
+                        <input type="text" id="slogan" placeholder="Write custom slogan..." 
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all" 
+                            value="Small Actions Today, A Greener Bengaluru Tomorrow!">
+                    </div>
+
+                    <!-- Event Date & Venue -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                                <i class="fa-solid fa-calendar-day text-brand-600"></i> Date & Time
+                            </label>
+                            <input type="text" id="eventDate" placeholder="e.g. Next Friday (Zero Hour)" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all" 
+                                value="Next Friday (Assembly Hour)">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                                <i class="fa-solid fa-location-dot text-brand-600"></i> Event Venue / Location
+                            </label>
+                            <input type="text" id="venue" placeholder="e.g. Middle School Quadrangle" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all" 
+                                value="Middle School Quadrangle & Main Lawn">
+                        </div>
+                    </div>
+
+                    <!-- Description & Goals -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                                <i class="fa-solid fa-list-check text-brand-600"></i> Action Plan & Environmental Goals
+                            </label>
+                            <button type="button" class="text-2xs text-brand-600 font-semibold hover:underline" id="append-goal-btn">+ Sample Plan</button>
+                        </div>
+                        <textarea id="description" rows="4" 
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all leading-relaxed" 
+                            placeholder="Detail what steps your class will take..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-1">
+                            <i class="fa-solid fa-palette text-brand-600"></i> Poster Visual Color Theme
+                        </label>
+                        <div class="grid grid-cols-5 gap-2" id="theme-selector">
+                            <button type="button" data-theme="emerald" class="theme-btn py-2 px-1 rounded-xl border-2 border-brand-500 text-center text-xs font-bold flex flex-col items-center gap-1 bg-emerald-50 text-emerald-900 shadow-sm">
+                                <span class="w-5 h-5 rounded-full bg-emerald-600 inline-block"></span>
+                                Emerald
+                            </button>
+                            <button type="button" data-theme="forest" class="theme-btn py-2 px-1 rounded-xl border-2 border-transparent text-center text-xs font-bold flex flex-col items-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100">
+                                <span class="w-5 h-5 rounded-full bg-green-800 inline-block"></span>
+                                Forest
+                            </button>
+                            <button type="button" data-theme="ocean" class="theme-btn py-2 px-1 rounded-xl border-2 border-transparent text-center text-xs font-bold flex flex-col items-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100">
+                                <span class="w-5 h-5 rounded-full bg-sky-600 inline-block"></span>
+                                Ocean
+                            </button>
+                            <button type="button" data-theme="solar" class="theme-btn py-2 px-1 rounded-xl border-2 border-transparent text-center text-xs font-bold flex flex-col items-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100">
+                                <span class="w-5 h-5 rounded-full bg-amber-600 inline-block"></span>
+                                Solar
+                            </button>
+                            <button type="button" data-theme="berry" class="theme-btn py-2 px-1 rounded-xl border-2 border-transparent text-center text-xs font-bold flex flex-col items-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100">
+                                <span class="w-5 h-5 rounded-full bg-fuchsia-700 inline-block"></span>
+                                Cyber Eco
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- RIGHT COLUMN: Live Poster & Submission Tools (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Section Title Header -->
+                <div class="flex items-center justify-between no-print">
+                    <h3 class="font-heading font-bold text-xl text-slate-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-sm font-black">2</span>
+                        Live Poster & Send Tool
+                    </h3>
+                    <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 animate-pulse">
+                        <i class="fa-solid fa-circle text-2xs mr-1 text-emerald-500"></i> Live Updating
+                    </span>
+                </div>
+
+                <!-- Interactive Campaign Poster Card -->
+                <div id="poster-card" class="poster-theme-emerald rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden transition-all duration-300 border-4 border-white/20">
+                    
+                    <!-- Decorative Graphic Glow Elements -->
+                    <div class="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+                    <div class="absolute -left-12 -bottom-12 w-44 h-44 rounded-full bg-black/10 blur-2xl pointer-events-none"></div>
+                    
+                    <!-- Top Header -->
+                    <div class="flex items-start justify-between border-b border-white/20 pb-4 mb-4 relative z-10">
+                        <div>
+                            <span class="inline-block bg-amber-400 text-amber-950 text-2xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md mb-1 shadow-sm">
+                                🌟 Official Eco Drive Proposal
+                            </span>
+                            <h4 id="preview-driveName" class="font-heading font-extrabold text-sm sm:text-base text-emerald-100 tracking-tight leading-tight">
+                                DPS Bengaluru East Middle School Drive
+                            </h4>
+                        </div>
+                        <div class="text-right flex-shrink-0 ml-2">
+                            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-inner">
+                                <i class="fa-solid fa-tree text-lg text-emerald-300"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Poster Banner -->
+                    <div class="mb-5 relative z-10">
+                        <h2 id="preview-campaignName" class="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight leading-none mb-2 drop-shadow-sm">
+                            7th Grade EcoCity Campaign
+                        </h2>
+                        <p id="preview-slogan" class="text-sm font-semibold text-emerald-100 italic bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/15 inline-block">
+                            "Small Actions Today, A Greener Bengaluru Tomorrow!"
+                        </p>
+                    </div>
+
+                    <!-- Focus Badges Render Container -->
+                    <div class="mb-5 relative z-10">
+                        <div class="text-2xs font-bold uppercase tracking-wider text-emerald-200 mb-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-tags text-2xs"></i> Focus Areas:
+                        </div>
+                        <div class="flex flex-wrap gap-1.5" id="preview-badges">
+                            <!-- Dynamic badges injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Event Details Box -->
+                    <div class="bg-black/20 backdrop-blur-md rounded-2xl p-4 border border-white/10 mb-5 relative z-10 grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="text-emerald-200/80 text-2xs font-bold uppercase tracking-wider block">Lead Organizers</span>
+                            <div id="preview-organizer" class="font-bold text-white mt-0.5 truncate">Aahan C. & Eco Champions (7-B)</div>
+                        </div>
+                        <div>
+                            <span class="text-emerald-200/80 text-2xs font-bold uppercase tracking-wider block">Date & Time</span>
+                            <div id="preview-date" class="font-bold text-amber-300 mt-0.5">Next Friday</div>
+                        </div>
+                        <div class="col-span-2 border-t border-white/10 pt-2">
+                            <span class="text-emerald-200/80 text-2xs font-bold uppercase tracking-wider block">School Venue</span>
+                            <div id="preview-venue" class="font-bold text-white mt-0.5 truncate">Middle School Quadrangle & Main Lawn</div>
+                        </div>
+                    </div>
+
+                    <!-- Description & Plan Box -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 relative z-10 mb-4">
+                        <span class="text-emerald-200 text-2xs font-bold uppercase tracking-wider block mb-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-bullseye"></i> Action Plan & Goals
+                        </span>
+                        <p id="preview-description" class="text-xs text-emerald-50 leading-relaxed font-normal whitespace-pre-line">
+                            Our campaign aims to turn DPS Bengaluru East into a zero-single-use-plastic campus! We will organize awareness sessions, paper-recycling bins in every class, and a plant adoption drive.
+                        </p>
+                    </div>
+
+                    <!-- Footer Stamp & Recipient Note -->
+                    <div class="flex items-center justify-between border-t border-white/15 pt-3.5 text-2xs relative z-10">
+                        <div class="flex items-center gap-1.5 font-bold text-emerald-200">
+                            <i class="fa-solid fa-shield-halved text-amber-300"></i> Verified 7th Grade Campaign
+                        </div>
+                        <div class="font-mono text-emerald-200/90 bg-black/20 px-2 py-0.5 rounded truncate max-w-[180px]" id="poster-recipient-display">
+                            christian.aahan251113@gmail.com
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Submission & Action Dashboard -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4 no-print">
+                    
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-heading font-bold text-base text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-brand-600"></i>
+                            Official Email Proposal Dispatch
+                        </h4>
+                        <span id="draft-target-badge" class="text-2xs bg-brand-50 text-brand-700 font-mono font-bold px-2 py-0.5 rounded border border-brand-200 truncate max-w-[160px]">
+                            christian.aahan251113@gmail.com
+                        </span>
+                    </div>
+
+                    <!-- Formatted Message Output Box -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xs font-bold text-slate-500 uppercase tracking-wider">Generated Message Body:</span>
+                            <button id="copy-msg-btn" type="button" class="text-2xs font-bold text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-lg transition-colors border border-brand-200 flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy Full Text
+                            </button>
+                        </div>
+                        <textarea id="email-text-preview" readonly rows="5" class="w-full bg-slate-50 text-slate-700 font-mono text-2xs p-3 rounded-2xl border border-slate-200 leading-relaxed resize-none focus:outline-none select-all"></textarea>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <!-- Direct Mailto Button -->
+                        <a id="send-email-link" href="#" target="_blank" 
+                            class="w-full bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-700 hover:to-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-2xl shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-envelope-open-text text-base"></i>
+                            Send Mail Now
+                        </a>
+
+                        <!-- Print / Export Poster Button -->
+                        <button type="button" id="print-poster-btn" 
+                            class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm py-3 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-print text-base"></i>
+                            Print / Save Poster
+                        </button>
+                    </div>
+
+                    <p class="text-2xs text-slate-400 text-center leading-normal">
+                        Clicking <strong>Send Mail Now</strong> opens your mail application pre-filled with the proposal addressed to <strong id="footer-recipient" class="text-slate-600 font-mono">christian.aahan251113@gmail.com</strong>.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white font-medium text-xs py-3 px-5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700">
+            <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-900 flex items-center justify-center font-bold text-xs">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <span id="toast-message">Copied message to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-earth-americas text-brand-600 text-sm"></i>
+                <span class="font-semibold text-slate-700">DPS Bengaluru East Middle School Eco Initiative</span>
+            </div>
+            <div>
+                Created for 7th Grade Eco Projects • Recipient: <strong id="bottom-footer-recipient" class="text-brand-700 font-mono">christian.aahan251113@gmail.com</strong>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Available Eco Focus Badges with icons
+        const ECO_FOCUS_OPTIONS = [
+            { id: 'plastic', label: 'Plastic Recycling', icon: 'fa-recycle', color: 'bg-teal-100 text-teal-800' },
+            { id: 'tree', label: 'Tree Plantation', icon: 'fa-tree', color: 'bg-emerald-100 text-emerald-800' },
+            { id: 'water', label: 'Water Conservation', icon: 'fa-droplet', color: 'bg-sky-100 text-sky-800' },
+            { id: 'energy', label: 'Clean Energy', icon: 'fa-bolt', color: 'bg-yellow-100 text-yellow-800' },
+            { id: 'waste', label: 'Waste Segregation', icon: 'fa-trash-can', color: 'bg-amber-100 text-amber-800' },
+            { id: 'cycle', label: 'Cycle to School', icon: 'fa-bicycle', color: 'bg-green-100 text-green-800' },
+            { id: 'gardens', label: 'Pollinator Gardens', icon: 'fa-bug', color: 'bg-purple-100 text-purple-800' }
+        ];
+
+        // State variables
+        let selectedFocuses = ['plastic', 'tree', 'waste'];
+        let activeTheme = 'emerald';
+
+        // DOM Element Handles
+        const inputs = {
+            recipientEmail: document.getElementById('recipientEmail'),
+            driveName: document.getElementById('driveName'),
+            campaignName: document.getElementById('campaignName'),
+            studentName: document.getElementById('studentName'),
+            classSection: document.getElementById('classSection'),
+            sloganDropdown: document.getElementById('sloganDropdown'),
+            slogan: document.getElementById('slogan'),
+            eventDate: document.getElementById('eventDate'),
+            venue: document.getElementById('venue'),
+            description: document.getElementById('description')
+        };
+
+        const previews = {
+            driveName: document.getElementById('preview-driveName'),
+            campaignName: document.getElementById('preview-campaignName'),
+            slogan: document.getElementById('preview-slogan'),
+            organizer: document.getElementById('preview-organizer'),
+            date: document.getElementById('preview-date'),
+            venue: document.getElementById('preview-venue'),
+            description: document.getElementById('preview-description'),
+            badges: document.getElementById('preview-badges')
+        };
+
+        const emailTextPreview = document.getElementById('email-text-preview');
+        const sendEmailLink = document.getElementById('send-email-link');
+        const posterCard = document.getElementById('poster-card');
+
+        function renderFocusSelectors() {
+            const container = document.getElementById('eco-focus-container');
+            container.innerHTML = '';
+
+            ECO_FOCUS_OPTIONS.forEach(opt => {
+                const isSelected = selectedFocuses.includes(opt.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 ${
+                    isSelected 
+                        ? 'bg-brand-600 text-white border-brand-700 shadow-sm scale-105' 
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                }`;
+                btn.innerHTML = `<i class="fa-solid ${opt.icon}"></i> ${opt.label}`;
+                
+                btn.addEventListener('click', () => {
+                    if (selectedFocuses.includes(opt.id)) {
+                        if (selectedFocuses.length > 1) { // Keep at least one
+                            selectedFocuses = selectedFocuses.filter(id => id !== opt.id);
+                        } else {
+                            showToast("Please select at least one focus area!");
+                        }
+                    } else {
+                        selectedFocuses.push(opt.id);
+                    }
+                    renderFocusSelectors();
+                    updatePreview();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function updatePreview() {
+            const currentRecipient = inputs.recipientEmail.value.trim() || 'christian.aahan251113@gmail.com';
+
+            // Sync Recipient displays
+            document.getElementById('header-recipient').textContent = currentRecipient;
+            document.getElementById('badge-recipient').textContent = currentRecipient;
+            document.getElementById('poster-recipient-display').textContent = currentRecipient;
+            document.getElementById('draft-target-badge').textContent = currentRecipient;
+            document.getElementById('footer-recipient').textContent = currentRecipient;
+            document.getElementById('bottom-footer-recipient').textContent = currentRecipient;
+
+            // Update Text Previews
+            previews.driveName.textContent = inputs.driveName.value || "DPS Bengaluru East Middle School Drive";
+            previews.campaignName.textContent = inputs.campaignName.value || "7th Grade EcoCity Campaign";
+            previews.slogan.textContent = inputs.slogan.value ? `"${inputs.slogan.value}"` : '"Small Actions Today, A Greener Bengaluru Tomorrow!"';
+            
+            const student = inputs.studentName.value || '7th Grade Eco Squad';
+            const cls = inputs.classSection.value || '7-B';
+            previews.organizer.textContent = `${student} (${cls})`;
+            
+            previews.date.textContent = inputs.eventDate.value || 'TBD';
+            previews.venue.textContent = inputs.venue.value || 'DPS Bengaluru East Campus';
+            previews.description.textContent = inputs.description.value || 'No detailed plan provided yet.';
+
+            // Render Badges on Poster
+            previews.badges.innerHTML = '';
+            selectedFocuses.forEach(id => {
+                const item = ECO_FOCUS_OPTIONS.find(f => f.id === id);
+                if (item) {
+                    const badge = document.createElement('span');
+                    badge.className = 'bg-white/20 backdrop-blur-md text-white border border-white/25 px-2.5 py-1 rounded-xl text-2xs font-bold flex items-center gap-1 shadow-sm';
+                    badge.innerHTML = `<i class="fa-solid ${item.icon} text-amber-300"></i> ${item.label}`;
+                    previews.badges.appendChild(badge);
+                }
+            });
+
+            // Format Plaintext Email Body
+            const focusLabels = selectedFocuses.map(id => ECO_FOCUS_OPTIONS.find(f => f.id === id)?.label).filter(Boolean).join(', ');
+            
+            const emailSubject = `[Eco Campaign Proposal] ${inputs.campaignName.value} - ${inputs.driveName.value}`;
+            
+            const emailBody = `Dear Eco Club Team,
+
+Here is our official Eco-Friendly City Campaign proposal created for DPS Bengaluru East Middle School:
+
+--------------------------------------------------
+1. CAMPAIGN IDENTIFICATION
+--------------------------------------------------
+• Drive Name: ${inputs.driveName.value}
+• Campaign Title: ${inputs.campaignName.value}
+• Lead Student / Group: ${inputs.studentName.value}
+• Class & Section: ${inputs.classSection.value}
+
+--------------------------------------------------
+2. STRATEGY & FOCUS
+--------------------------------------------------
+• Slogan: "${inputs.slogan.value}"
+• Priority Focus Areas: ${focusLabels}
+• Target Event Date: ${inputs.eventDate.value}
+• Venue Location: ${inputs.venue.value}
+
+• Action Plan & Impact Objectives:
+${inputs.description.value}
+
+--------------------------------------------------
+Submitted via EcoCity Campaign Creator (7th Grade Edition).
+Target Recipient: ${currentRecipient}`;
+
+            // Update Textarea Draft
+            emailTextPreview.value = `TO: ${currentRecipient}\nSUBJECT: ${emailSubject}\n\n${emailBody}`;
+
+            // Update Mailto Link
+            const encodedSubject = encodeURIComponent(emailSubject);
+            const encodedBody = encodeURIComponent(emailBody);
+            sendEmailLink.href = `mailto:${currentRecipient}?subject=${encodedSubject}&body=${encodedBody}`;
+        }
+
+        // Input Event Listeners
+        Object.values(inputs).forEach(inputEl => {
+            if (inputEl) {
+                inputEl.addEventListener('input', updatePreview);
+            }
+        });
+
+        // Slogan Dropdown Handler
+        inputs.sloganDropdown.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val === 'custom') {
+                inputs.slogan.value = '';
+                inputs.slogan.focus();
+            } else {
+                inputs.slogan.value = val;
+            }
+            updatePreview();
+        });
+
+        // Sample Action Plan Generator
+        document.getElementById('append-goal-btn').addEventListener('click', () => {
+            const sampleGoals = [
+                "1. Zero Plastic Drive: Install paper bag swap points and eliminate single-use wrappers.",
+                "2. Waste Audit: Organize student teams to sort recyclable paper and food waste.",
+                "3. Class Plant Adoption: Distribute 10 saplings to every section in 7th Grade."
+            ].join('\n');
+
+            if (inputs.description.value.trim() === '') {
+                inputs.description.value = sampleGoals;
+            } else {
+                inputs.description.value += '\n' + sampleGoals;
+            }
+            updatePreview();
+            showToast("Sample action goals added!");
+        });
+
+        // Poster Theme Switcher
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.theme-btn').forEach(b => {
+                    b.classList.remove('border-brand-500', 'bg-emerald-50');
+                    b.classList.add('border-transparent');
+                });
+                btn.classList.add('border-brand-500', 'bg-emerald-50');
+                btn.classList.remove('border-transparent');
+
+                const newTheme = btn.getAttribute('data-theme');
+                posterCard.className = posterCard.className.replace(/poster-theme-\w+/g, `poster-theme-${newTheme}`);
+                activeTheme = newTheme;
+                showToast(`Switched poster theme to ${newTheme.toUpperCase()}`);
+            });
+        });
+
+        // Copy Email Message Handler
+        document.getElementById('copy-msg-btn').addEventListener('click', () => {
+            const textToCopy = emailTextPreview.value;
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => showToast("Campaign message copied to clipboard!"))
+                    .catch(() => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        });
+
+        function fallbackCopy(text) {
+            emailTextPreview.select();
+            document.execCommand('copy');
+            showToast("Campaign message copied to clipboard!");
+        }
+
+        // Reset Button Handler
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            inputs.recipientEmail.value = "christian.aahan251113@gmail.com";
+            inputs.driveName.value = "DPS Bengaluru East Middle School Drive";
+            inputs.campaignName.value = "7th Grade EcoCity Campaign";
+            inputs.studentName.value = "Aahan C. & Eco Champions";
+            inputs.classSection.value = "7-B";
+            inputs.sloganDropdown.value = "Small Actions Today, A Greener Bengaluru Tomorrow!";
+            inputs.slogan.value = "Small Actions Today, A Greener Bengaluru Tomorrow!";
+            inputs.eventDate.value = "Next Friday (Assembly Hour)";
+            inputs.venue.value = "Middle School Quadrangle & Main Lawn";
+            inputs.description.value = "Our campaign aims to turn DPS Bengaluru East into a zero-single-use-plastic campus! We will organize awareness sessions, paper-recycling bins in every class, and a plant adoption drive where each section nurtures 5 indoor plants.";
+            
+            selectedFocuses = ['plastic', 'tree', 'waste'];
+            renderFocusSelectors();
+            updatePreview();
+            showToast("Reset to default 7th Grade campaign values.");
+        });
+
+        // Print / Save Poster Handler
+        document.getElementById('print-poster-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // Toast Notification Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!inputs.description.value) {
+                inputs.description.value = "Our campaign aims to turn DPS Bengaluru East into a zero-single-use-plastic campus! We will organize awareness sessions, paper-recycling bins in every class, and a plant adoption drive where each section nurtures 5 indoor plants.";
+            }
+
+            renderFocusSelectors();
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
